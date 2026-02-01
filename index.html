@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital User Information Collection</title>
+<style>
+body{
+  margin:0;
+  font-family:Poppins, Arial, sans-serif;
+  background:#f2f2f2;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:20px 15px 10px 15px;
+  background:#f5b400;
+}
+
+/* HEADER TITLE */
+.header-title{
+  font-size:28px;
+  font-weight:bold;
+  margin:0;
+}
+
+.header-sub{
+  font-size:14px;
+  opacity:0.9;
+  margin-top:5px;
+}
+
+/* ===== NAVIGATION TOP ===== */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  background:#ffdd70;
+  padding:12px 0;
+}
+
+nav a{
+  text-decoration:none;
+  font-weight:600;
+  color:#333;
+}
+
+nav a:hover{
+  color:#11998e;
+}
+
+/* ===== SECTIONS ===== */
+.container{
+  max-width:900px;
+  margin:20px auto;
+  padding:0 15px;
+}
+
+.section{display:none;}
+.section.active{display:block;}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin-top:10px;
+  font-weight:500;
+}
+
+input, select, button{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#11998e;
+  color:white;
+  border:none;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#38ef7d;
+}
+
+.output{
+  margin-top:10px;
+  font-weight:600;
+}
+
+.error{color:red;}
+.success{color:green;}
+</style>
+</head>
+<body>
+
+<!-- HEADER TITLE -->
+<header>
+  <h1 class="header-title">Digital User Information Collection</h1>
+  <p class="header-sub">DOM • Events • Validation</p>
+</header>
+
+<!-- NAVIGATION TOP -->
+<nav>
+  <a href="#" onclick="showSection('home')">Home</a>
+  <a href="#" onclick="showSection('about')">About</a>
+  <a href="#" onclick="showSection('help')">Help</a>
+  <a href="#" onclick="showSection('booking')">Booking</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME SECTION -->
+<div id="home" class="section active">
+  <div class="card">
+    <h2>User Registration Form</h2>
+    <form id="userForm">
+      <label>Full Name</label>
+      <input type="text" id="name">
+
+      <label>Email</label>
+      <input type="email" id="email">
+
+      <label>Phone</label>
+      <input type="text" id="phone">
+
+      <label>Age</label>
+      <input type="number" id="age">
+
+      <label>Gender</label>
+      <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formMessage" class="output"></p>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<div id="about" class="section">
+  <div class="card">
+    <h2>About Us</h2>
+    <p>
+      This project helps students learn HTML, CSS, JavaScript DOM manipulation, events, and form validation.
+    </p>
+    <h3>What We Learn</h3>
+    <ul>
+      <li>HTML Structure</li>
+      <li>CSS Styling</li>
+      <li>JavaScript DOM</li>
+      <li>Events & Validation</li>
+    </ul>
+  </div>
+</div>
+
+<!-- HELP SECTION -->
+<div id="help" class="section">
+  <div class="card">
+    <h2>Help Center</h2>
+    <ul>
+      <li>All fields are required</li>
+      <li>Phone must be at least 9 digits</li>
+      <li>Age must be 18+</li>
+    </ul>
+  </div>
+</div>
+
+<!-- BOOKING SECTION -->
+<div id="booking" class="section">
+  <div class="card">
+    <h2>Booking Form</h2>
+    <label>Service</label>
+    <select id="service">
+      <option>Web Design</option>
+      <option>Web Development</option>
+      <option>IT Support</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <button onclick="bookService()">Book Now</button>
+    <p id="bookingMessage" class="output"></p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll(".section").forEach(sec=>{
+    sec.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+/* FORM VALIDATION */
+const form=document.getElementById("userForm");
+const msg=document.getElementById("formMessage");
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(name.value==""||email.value==""||phone.value==""||age.value==""||gender.value==""){
+    msg.textContent="❌ Fadlan buuxi dhammaan xogta";
+    msg.className="output error";
+    return;
+  }
+  if(phone.value.length<9){
+    msg.textContent="❌ Phone number ma saxna";
+    msg.className="output error";
+    return;
+  }
+  if(age.value<18){
+    msg.textContent="❌ Da'da waa in ay ka weyn tahay 18";
+    msg.className="output error";
+    return;
+  }
+  msg.textContent="✅ Xogta waa la diiwaangeliyey";
+  msg.className="output success";
+  form.reset();
+});
+
+/* BOOKING FUNCTION */
+function bookService(){
+  document.getElementById("bookingMessage").textContent="✅ Booking waa la sameeyey";
+  document.getElementById("bookingMessage").className="output success";
+}
+</script>
+
+</body>
+</html>
